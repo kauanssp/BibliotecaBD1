@@ -1,72 +1,63 @@
-BIBLIOTECA BD1
-==============
+Biblioteca BD1
+Projeto final de Banco de Dados I
+Sistema de acervo e empréstimos para uma biblioteca universitária
 
-Projeto de Banco de Dados I sobre o acervo e os empréstimos de uma
-biblioteca universitária fictícia. Os dados de exemplo são fictícios.
+1. SOBRE O PROJETO
 
-AMBIENTE
+O banco registra livros, exemplares, leitores e empréstimos de uma biblioteca
+universitária fictícia. Cada livro pode ter vários exemplares, e os empréstimos
+permitem acompanhar a circulação do acervo, as devoluções e os atrasos.
+Os dados usados nos exercícios são fictícios.
 
-Servidor PostgreSQL 18.7 e cliente psql 18.7, usados no Windows.
-Os scripts foram preparados para execução manual, um comando por vez.
+2. AMBIENTE DE EXECUÇÃO
 
-CRIAR E CONECTAR AO BANCO
+- Banco de dados e cliente de terminal: PostgreSQL e psql 18.7.
+- Ambiente de testes: Windows.
 
-No PowerShell, abra o psql. Digite a senha local quando solicitada.
+3. CRIAÇÃO E ACESSO AO BANCO
 
-No prompt do psql, execute CREATE DATABASE biblioteca; somente se o
-banco ainda não existir. Depois execute:
+Abra o psql conectado ao banco postgres com um usuário que tenha permissão
+para criar bancos. Se o banco biblioteca ainda não existir, execute:
 
-\c biblioteca
+    CREATE DATABASE biblioteca;
 
-Confirme que o prompt mudou para biblioteca=#. Os comandos \c e \dt
-são do psql e são digitados sem ponto e vírgula.
+Em seguida, conecte-se a ele:
 
-ORDEM DOS ARQUIVOS
+    \c biblioteca
 
-1. 01_estrutura.sql
-   Após conectar ao banco biblioteca, execute os quatro CREATE TABLE
-   na ordem do arquivo e depois o CREATE UNIQUE INDEX. Use \dt para
-   conferir as tabelas.
+O começo de 01_estrutura.sql contém um DROP DATABASE seguido do CREATE DATABASE.
+Para preservar um banco existente, use a conexão acima e execute somente o
+trecho de criação das tabelas e do índice em uma base vazia.
 
-2. 02_alteracoes.sql
-   Execute os dois ALTER TABLE uma única vez, antes de inserir os dados.
-   Se as tabelas e as alterações já estiverem prontas, prossiga para 03.
+4. SEQUÊNCIA DOS SCRIPTS
 
-3. 03_dados.sql
-   Execute os quatro INSERT na ordem do arquivo, uma vez cada:
-   livros, exemplares, leitores e empréstimos. A carga completa contém
-   5 livros, 6 exemplares, 5 leitores e 10 empréstimos. Se começou a
-   carga, continue no primeiro bloco que ainda não executou.
+01_estrutura.sql       Cria as quatro tabelas, suas chaves e o índice único.
+02_alteracoes.sql      Aplica duas alterações ao esquema antes da carga.
+03_dados.sql           Insere 5 livros, 6 exemplares, 5 leitores e 10 empréstimos.
+04_consultas.sql       Executa as consultas Q01 a Q12 sobre a carga inicial.
+05_manipulacao.sql     Simula atualizações e exclusões com consultas de conferência.
+06_testes_integridade.sql
+                       Testa UNIQUE, FOREIGN KEY, NOT NULL e CHECK com inserções
+                       inválidas. Execute cada teste separadamente e observe o erro.
+99_limpeza.sql         Remove as quatro tabelas da base de testes. Uso opcional.
 
-4. 04_consultas.sql
-   Execute Q01 a Q12 e registre os resultados sobre a carga inicial
-   completa, antes de qualquer UPDATE ou DELETE do arquivo 05.
-   A consulta de atrasos usa 27/11/2026 como data de referência.
+5. RESULTADOS DE REFERÊNCIA
 
-5. 05_manipulacao.sql
-   Execute cada SELECT de conferência antes e depois do UPDATE ou
-   DELETE correspondente. As alterações e exclusões são gravadas.
-   Use somente a base de testes.
+Execute 04_consultas.sql logo após 03_dados.sql, antes das alterações e exclusões
+do script 05. A consulta de atrasos usa 27/11/2026 como data de referência.
+Se quiser validar as restrições com a carga original, rode o script 06 sobre
+essa carga antes de executar o 05, ou reconstrua a base primeiro.
 
-6. 06_testes_integridade.sql
-   Execute cada INSERT inválido individualmente e anote o erro real.
-   Os quatro casos verificam UNIQUE, FOREIGN KEY, NOT NULL e CHECK.
-   Os testes precisam dos dados de referência do arquivo 03.
+6. REINÍCIO DA BASE DE TESTES
 
-RECONSTRUIR A BASE DE TESTES
+Confira se a conexão está no banco biblioteca com SELECT current_database();
+e execute 99_limpeza.sql somente na base de testes. O script exclui as tabelas
+e seus dados. O banco permanece disponível para a próxima execução.
 
-O arquivo 99_limpeza.sql é opcional e destrutivo. Ele apaga as quatro
-tabelas e seus dados. Antes de usá-lo, confira o banco com:
+Ainda conectado a biblioteca, execute o trecho de tabelas e índice do script 01,
+depois os scripts 02 e 03. Em seguida, execute as consultas ou os testes desejados.
 
-SELECT current_database();
+7. DIAGRAMAS
 
-Somente na base de testes, execute os DROP TABLE na ordem do arquivo.
-O banco biblioteca continua existindo. Ainda conectado a ele, pule o
-CREATE DATABASE e execute novamente o trecho de criação das tabelas e
-do índice em 01, seguido de 02 e 03. Assim, 04 volta a ser executado
-sobre a carga inicial.
-
-DIAGRAMAS
-
-A pasta diagramas contém as imagens PNG do DER conceitual e do modelo
-físico e os respectivos modelos editáveis do brModelo Web.
+A pasta diagramas reúne o DER conceitual e o modelo físico, com imagens e
+modelos editáveis no brModelo Web.
