@@ -30,6 +30,8 @@ com a base vazia.
 
 4. SEQUÊNCIA DOS SCRIPTS
 
+Os arquivos SQL estão na pasta codigos, na raiz do projeto.
+
 01_estrutura.sql       Cria as tabelas de livros, exemplares, leitores e empréstimos.
 02_alteracoes.sql      Aumenta o tamanho do código de tombo e permite deixar
                        a data de devolução em branco.
@@ -59,5 +61,5 @@ primeiro CREATE TABLE do 01. Depois, rode o 02 e o 03 para recuperar a carga.
 
 7. DIAGRAMAS
 
-Na pasta diagramas estão os dois PDFs: DER-biblioteca.pdf (modelo conceitual)
+Nesta pasta estão os dois PDFs: DER-biblioteca.pdf (modelo conceitual)
 e modelo-fisico-biblioteca.pdf.
