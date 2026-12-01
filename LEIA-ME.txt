@@ -4,60 +4,60 @@ Sistema de acervo e empréstimos para uma biblioteca universitária
 
 1. SOBRE O PROJETO
 
-O banco registra livros, exemplares, leitores e empréstimos de uma biblioteca
-universitária fictícia. Cada livro pode ter vários exemplares, e os empréstimos
-permitem acompanhar a circulação do acervo, as devoluções e os atrasos.
-Os dados usados nos exercícios são fictícios.
+Neste trabalho, modelei o banco de uma biblioteca universitária fictícia.
+Separei os livros dos exemplares porque a biblioteca pode ter mais de uma
+cópia do mesmo título. No empréstimo, fica registrado qual leitor retirou
+a cópia e quando ela foi devolvida. Se a data de devolução estiver vazia,
+o empréstimo ainda está em aberto.
 
 2. AMBIENTE DE EXECUÇÃO
 
-- Banco de dados e cliente de terminal: PostgreSQL e psql 18.7.
-- Ambiente de testes: Windows.
+Usei PostgreSQL 18.7 e rodei os scripts pelo psql no Windows.
 
 3. CRIAÇÃO E ACESSO AO BANCO
 
-Abra o psql conectado ao banco postgres com um usuário que tenha permissão
-para criar bancos. Se o banco biblioteca ainda não existir, execute:
+Abra o psql no banco postgres. Se ainda não tiver o banco biblioteca, rode:
 
     CREATE DATABASE biblioteca;
 
-Em seguida, conecte-se a ele:
+Depois, entre no banco:
 
     \c biblioteca
 
-O começo de 01_estrutura.sql contém um DROP DATABASE seguido do CREATE DATABASE.
-Para preservar um banco existente, use a conexão acima e execute somente o
-trecho de criação das tabelas e do índice em uma base vazia.
+O script 01 começa com um DROP DATABASE. Se você criou o banco pelo comando
+acima, pule o início do arquivo e comece no primeiro CREATE TABLE. Faça isso
+com a base vazia.
 
 4. SEQUÊNCIA DOS SCRIPTS
 
-01_estrutura.sql       Cria as quatro tabelas, suas chaves e o índice único.
-02_alteracoes.sql      Aplica duas alterações ao esquema antes da carga.
+01_estrutura.sql       Cria as tabelas de livros, exemplares, leitores e empréstimos.
+02_alteracoes.sql      Aumenta o tamanho do código de tombo e permite deixar
+                       a data de devolução em branco.
 03_dados.sql           Insere 5 livros, 6 exemplares, 5 leitores e 10 empréstimos.
-04_consultas.sql       Executa as consultas Q01 a Q12 sobre a carga inicial.
-05_manipulacao.sql     Simula atualizações e exclusões com consultas de conferência.
+04_consultas.sql       Mostra, por exemplo, quais exemplares estão disponíveis
+                       e quais leitores nunca pegaram um livro emprestado.
+05_manipulacao.sql     Corrige cadastros, prorroga empréstimos em três dias
+                       e exclui alguns registros de teste.
 06_testes_integridade.sql
-                       Testa UNIQUE, FOREIGN KEY, NOT NULL e CHECK com inserções
-                       inválidas. Execute cada teste separadamente e observe o erro.
-99_limpeza.sql         Remove as quatro tabelas da base de testes. Uso opcional.
+                       Tenta inserir dados inválidos para ver quais restrições
+                       barram cada caso. Rode um INSERT por vez.
+99_limpeza.sql         Apaga as quatro tabelas. Use só para refazer os testes.
 
 5. RESULTADOS DE REFERÊNCIA
 
-Execute 04_consultas.sql logo após 03_dados.sql, antes das alterações e exclusões
-do script 05. A consulta de atrasos usa 27/11/2026 como data de referência.
-Se quiser validar as restrições com a carga original, rode o script 06 sobre
-essa carga antes de executar o 05, ou reconstrua a base primeiro.
+Rode as consultas do script 04 logo depois da carga do 03. Por exemplo, o
+script 05 prorroga os empréstimos em aberto, então a lista de atrasados pode
+mudar se você rodar o 04 de novo. A data usada para conferir os atrasos é
+27/11/2026. Para rodar o 06 com os dados originais, faça isso antes do 05.
 
 6. REINÍCIO DA BASE DE TESTES
 
-Confira se a conexão está no banco biblioteca com SELECT current_database();
-e execute 99_limpeza.sql somente na base de testes. O script exclui as tabelas
-e seus dados. O banco permanece disponível para a próxima execução.
-
-Ainda conectado a biblioteca, execute o trecho de tabelas e índice do script 01,
-depois os scripts 02 e 03. Em seguida, execute as consultas ou os testes desejados.
+Confira se está no banco biblioteca com SELECT current_database();
+Se for a base de testes, rode o 99_limpeza.sql. Ele apaga as tabelas e os dados.
+Como o banco continua existindo, fique na mesma conexão e volte direto ao
+primeiro CREATE TABLE do 01. Depois, rode o 02 e o 03 para recuperar a carga.
 
 7. DIAGRAMAS
 
-A pasta diagramas reúne o DER conceitual e o modelo físico, com imagens e
-modelos editáveis no brModelo Web.
+Na pasta diagramas estão as imagens dos modelos conceitual e físico e os
+arquivos que dá para abrir e editar no brModelo Web.
