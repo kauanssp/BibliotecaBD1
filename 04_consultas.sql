@@ -1,6 +1,12 @@
 -- DQL - Consultas sobre a carga inicial do arquivo 03.
 -- Data de referência das consultas de atraso e disponibilidade: 27/11/2026.
 
+-- Conferir a carga de dados
+SELECT  (SELECT COUNT(*) FROM livro) AS livros,
+        (SELECT COUNT(*) FROM exemplar) AS exemplares,
+        (SELECT COUNT(*) FROM leitor) AS leitores,
+        (SELECT COUNT(*) FROM emprestimo) AS emprestimos;
+
 -- Q01. Quais empréstimos estão em aberto e vencidos na data de referência?
 SELECT id_emprestimo, id_exemplar, data_prevista_devolucao
 FROM emprestimo

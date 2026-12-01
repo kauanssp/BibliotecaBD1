@@ -24,7 +24,7 @@ VALUES ('Ana Lira', 'B001'),
        ('Bruno Prado', 'B002'),
        ('Carla Siqueira', 'B003'),
        ('Daniel Mota', 'B004'),
-       ('Elisa Barros', 'B005');
+       ('Elisa Barros', 'B005'); 
 
 -- 4. Registrar empréstimos devolvidos e em aberto.
 INSERT INTO emprestimo (id_exemplar, id_leitor, data_retirada,
@@ -59,3 +59,5 @@ VALUES ((SELECT id_exemplar FROM exemplar WHERE codigo_tombo = 'T-001'),
        ((SELECT id_exemplar FROM exemplar WHERE codigo_tombo = 'T-003'),
         (SELECT id_leitor FROM leitor WHERE matricula = 'B002'),
         DATE '2026-11-25', DATE '2026-12-02', NULL);
+
+

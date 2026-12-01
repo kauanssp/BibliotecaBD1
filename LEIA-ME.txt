@@ -1,0 +1,72 @@
+BIBLIOTECA BD1
+==============
+
+Projeto de Banco de Dados I sobre o acervo e os empréstimos de uma
+biblioteca universitária fictícia. Os dados de exemplo são fictícios.
+
+AMBIENTE
+
+Servidor PostgreSQL 18.7 e cliente psql 18.7, usados no Windows.
+Os scripts foram preparados para execução manual, um comando por vez.
+
+CRIAR E CONECTAR AO BANCO
+
+No PowerShell, abra o psql. Digite a senha local quando solicitada.
+
+No prompt do psql, execute CREATE DATABASE biblioteca; somente se o
+banco ainda não existir. Depois execute:
+
+\c biblioteca
+
+Confirme que o prompt mudou para biblioteca=#. Os comandos \c e \dt
+são do psql e são digitados sem ponto e vírgula.
+
+ORDEM DOS ARQUIVOS
+
+1. 01_estrutura.sql
+   Após conectar ao banco biblioteca, execute os quatro CREATE TABLE
+   na ordem do arquivo e depois o CREATE UNIQUE INDEX. Use \dt para
+   conferir as tabelas.
+
+2. 02_alteracoes.sql
+   Execute os dois ALTER TABLE uma única vez, antes de inserir os dados.
+   Se as tabelas e as alterações já estiverem prontas, prossiga para 03.
+
+3. 03_dados.sql
+   Execute os quatro INSERT na ordem do arquivo, uma vez cada:
+   livros, exemplares, leitores e empréstimos. A carga completa contém
+   5 livros, 6 exemplares, 5 leitores e 10 empréstimos. Se começou a
+   carga, continue no primeiro bloco que ainda não executou.
+
+4. 04_consultas.sql
+   Execute Q01 a Q12 e registre os resultados sobre a carga inicial
+   completa, antes de qualquer UPDATE ou DELETE do arquivo 05.
+   A consulta de atrasos usa 27/11/2026 como data de referência.
+
+5. 05_manipulacao.sql
+   Execute cada SELECT de conferência antes e depois do UPDATE ou
+   DELETE correspondente. As alterações e exclusões são gravadas.
+   Use somente a base de testes.
+
+6. 06_testes_integridade.sql
+   Execute cada INSERT inválido individualmente e anote o erro real.
+   Os quatro casos verificam UNIQUE, FOREIGN KEY, NOT NULL e CHECK.
+   Os testes precisam dos dados de referência do arquivo 03.
+
+RECONSTRUIR A BASE DE TESTES
+
+O arquivo 99_limpeza.sql é opcional e destrutivo. Ele apaga as quatro
+tabelas e seus dados. Antes de usá-lo, confira o banco com:
+
+SELECT current_database();
+
+Somente na base de testes, execute os DROP TABLE na ordem do arquivo.
+O banco biblioteca continua existindo. Ainda conectado a ele, pule o
+CREATE DATABASE e execute novamente o trecho de criação das tabelas e
+do índice em 01, seguido de 02 e 03. Assim, 04 volta a ser executado
+sobre a carga inicial.
+
+DIAGRAMAS
+
+A pasta diagramas contém as imagens PNG do DER conceitual e do modelo
+físico e os respectivos modelos editáveis do brModelo Web.

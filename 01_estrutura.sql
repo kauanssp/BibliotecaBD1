@@ -1,8 +1,6 @@
 -- DDL - Criação do banco e das tabelas.
--- Se o banco já existir, pule CREATE DATABASE.
 
-\c postgres
-
+DROP DATABASE IF EXISTS biblioteca;
 CREATE DATABASE biblioteca;
 
 \c biblioteca
